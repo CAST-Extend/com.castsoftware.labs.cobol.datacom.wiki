@@ -59,11 +59,12 @@ Furthermore, it has been tested with:
 
 This extension is compatible with the following DBMS servers (hosting the Analysis Service):
 
-| CAST AIP release       | CSS2 | Oracle | Microsoft |
+| CAST AIP release       | CSS3 and CSS4 | Oracle | Microsoft |
 | -----------------------|:----:|:------:|:--------: |
 | All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/error.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/error.png)    | 
 
 Tested in CSS3.
+
 <a name="configuration"></a>
 # Configuration instructions
 
@@ -116,8 +117,12 @@ Once the Extension has been used in the CAST AIP analysis/snapshot process, thi
 <a name="expect"></a>
 # What results can you expect?
 
+<a name="objects"></a>
+## List of custom objects
+none   
 
-## List of links
+<a name="links"></a>
+## List of links   
 
 | link type       | Caller type     | Callee type        | Detection pattern (as of v1.1.0)                             | 
 | ----------------|:----------------|:-------------------|:-------------------------------------------------------------|
@@ -136,8 +141,6 @@ Once the Extension has been used in the CAST AIP analysis/snapshot process, thi
 | useDeleteLink   | Cobol Procedure |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
 | useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
 | useUpdateLink   | Cobol Procedure |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-
-
 
 
 <a name="graphical"></a>
@@ -162,5 +165,5 @@ None
 # Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial version created by Cast labs Community.
+* Initial version created by Cast Labs Community.
 
