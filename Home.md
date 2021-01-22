@@ -36,7 +36,15 @@ If you application contains Cobol Programs using CA Datacom Database, use this e
 
 Use Cases of Extension:
 - 
-Function Point Counting + Application Discovery.
+This extension provides the following support:
+* **Knowledge Discovery** : a green tick indicates that Impact Analysis within Enlighten is supported, as far as links accuracy permits. Imaging is supported.
+* **Function Points (transactions)**: a green tick indicates that OMG Function Point counting and Transaction Risk Index are supported
+* **Sizing**: a green tick indicates that the quality model can measure technical sizes
+* **Quality**: a green tick indicates that a minimum set of Quality Rules exists
+
+| Knowledge Discovery | FP count  | Sizing | Quality |
+|:-------------------:|:---------:|:------:|:-------:|
+| ![](https://github.com/CAST-Extend/resourceALT/blob/master/check.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/check.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/error.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/error.png)| 
 
 <a name="aipcompatibility"></a>
 # CAST AIP versions compatibility
