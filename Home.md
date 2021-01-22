@@ -93,8 +93,8 @@ Simply right click the "combined group" schema and then select Manage Extensions
 ## Source preparation and analysis configuration instructions
 Note:
 
-1. Use it along with com.castsoftware.labs.ctl.discover to create '.ctl' files.
-2. Select this extension UA for analyzing Control parameter folder.
+1. Use the CA Ideal and Datacom extension to analyse DATACOM DB files.
+https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=1.1.0
 
 <a name="analysis"></a>
 ## Analysis processing
@@ -121,11 +121,13 @@ Once the Extension has been used in the CAST AIP analysis/snapshot process, thi
 | accessWriteLink | Cobol Section   |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
 | accessWriteLink | Cobol Procedure |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
 | accessWriteLink | Cobol Section   |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
-| accessWriteLink | Cobol Procedure |  Datacom Dataview  | REWRITE dATAVIEW Name                                          |
+| accessWriteLink | Cobol Procedure |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
 | accessWriteLink | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
 | accessWriteLink | Cobol Procedure |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| accessDelete    | Cobol Section   |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
-| accessDelete    | Cobol Procedure |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
+| useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
+| useDeleteLink   | Cobol Procedure |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
+| useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
+| useUpdateLink   | Cobol Procedure |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
 
 
 
