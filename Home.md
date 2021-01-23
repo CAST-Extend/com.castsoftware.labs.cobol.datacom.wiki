@@ -27,12 +27,12 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This is an extension for creating links between Cobol Programs and CA Datacom Database.
-Use it along with com.castsoftware.uc.ca.ideal.and.datacom.
+This is an extension for creating links between **Cobol Programs** and **CA Datacom Database**.
+Use it along with extension com.castsoftware.uc.ca.ideal.and.datacom for the analysis of Dataview objects.
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-If you application contains Cobol Programs using CA Datacom Database, use this extension.
+If you application contains Cobol Programs accessing CA Datacom Database, use this extension.
 
 Use Cases of Extension:
 - 
@@ -49,8 +49,8 @@ This extension provides the following support:
 <a name="aipcompatibility"></a>
 # CAST AIP versions compatibility
 
-This extension is compatible with all AIP versions from 8.3.0, and will be also in future versions.
-It relies on Extension SDK.  It has an application end extension.  
+This extension is compatible with all AIP versions from 8.3.3, and will be also in future versions.
+It relies on Extension SDK.  It implements an application level extension point.  
 Furthermore, it has been tested with:    
 - CAST AIP 8.3.28
 
@@ -101,17 +101,24 @@ Simply right click the "combined group" schema and then select Manage Extensions
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
 Note:
-
-1. Use the CA Ideal and Datacom extension to analyse DATACOM DB files.
-https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=1.1.0
+1. Use the CA Ideal and Datacom extension to analyse CA Datacom *.DVW source files.
+https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=latest
 
 <a name="analysis"></a>
 ## Analysis processing
-End application step creates link between Cobol Programs and CA Datacom Dataview Objects.
+End application step creates link between Cobol Programs and CA Datacom Dataview objects.
 
 ## Checks to be performed upon analysis
+As for any analysis, the following checks must be performed in order to ensure correct results:       
+* Check the logs described below:   
+Application Extension log : check for any syntax error   (Python Traceback) 
+     this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
 
-Once the Extension has been used in the CAST AIP analysis/snapshot process, this sections describes the typical outputs, results that can be expected, depending on the extension type. It present, the typical outputs, objects and links in case of extension of technology coverage that can be displayed in CAST Enlighten
+Application Extension log location (when run from CMS):
+![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
+
+Sample log with correct execution and links found:   
+Snippet or screen-shot to be provided.   
 
 
 <a name="expect"></a>
@@ -124,7 +131,7 @@ none
 <a name="links"></a>
 ## List of links   
 
-| link type       | Caller type     | Callee type        | Detection pattern (as of v1.1.0)                             | 
+| link type       | Caller type     | Callee type        | Detection pattern (as of v1.0.0)                             | 
 | ----------------|:----------------|:-------------------|:-------------------------------------------------------------|
 | accessLink      | Cobol Program   |  Datacom Dataview  | DATAVIEW dATAVIEW Name                                       |
 | accessLink      | Cobol Procedure |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
@@ -159,7 +166,8 @@ none
 
 <a name="limitations"></a>
 # Limitations and potential enhancements
-None
+
+- v1.0.0 does not consider native calls using `CALL to DBNTRY`.    Check if your COBOL source code is using also this pattern, which requires COBOL parametrization - see [CMS - Cobol Advanced Configuration via XML file](https://doc.castsoftware.com/display/DOC83/CMS+-+Cobol+Advanced+Configuration+via+XML+file) - to get the parameters value resolved.   
 
 <a name="rn"></a>
 # Release Notes
