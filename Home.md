@@ -134,20 +134,20 @@ none
 | link type       | Caller type     | Callee type        | Detection pattern (as of v1.0.0)                             | 
 | ----------------|:----------------|:-------------------|:-------------------------------------------------------------|
 | accessLink      | Cobol Program   |  Datacom Dataview  | DATAVIEW dATAVIEW Name                                       |
-| accessLink      | Cobol Procedure |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
+| accessLink      | Cobol Paragraph |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
 | accessLink      | Cobol Section   |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
 | accessReadLink  | Cobol Section   |  Datacom Dataview  | READ dATAVIEW Name                                           |
-| accessReadLink  | Cobol Procedure |  Datacom Dataview  | READ dATAVIEW Name                                           |
+| accessReadLink  | Cobol Paragraph |  Datacom Dataview  | READ dATAVIEW Name                                           |
 | accessWriteLink | Cobol Section   |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
-| accessWriteLink | Cobol Procedure |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
+| accessWriteLink | Cobol Paragraph |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
 | accessWriteLink | Cobol Section   |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
-| accessWriteLink | Cobol Procedure |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
+| accessWriteLink | Cobol Paragraph |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
 | accessWriteLink | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| accessWriteLink | Cobol Procedure |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
+| accessWriteLink | Cobol Paragraph |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
 | useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
-| useDeleteLink   | Cobol Procedure |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
+| useDeleteLink   | Cobol Paragraph |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
 | useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| useUpdateLink   | Cobol Procedure |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
+| useUpdateLink   | Cobol Paragraph |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
 
 
 <a name="graphical"></a>
