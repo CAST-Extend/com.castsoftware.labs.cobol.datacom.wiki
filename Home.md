@@ -127,27 +127,29 @@ Snippet or screen-shot to be provided.
 <a name="objects"></a>
 ## List of custom objects
 none   
+The target object is `DATACOM Dataview`, brought by the extension [CA Ideal and CA Datacom](https://extend.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=latest).
+See [List of custom objects](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#objects) and [Model diagram](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#ca-ideal-and-ca-datacom-metamodels-diagram)
 
 <a name="links"></a>
 ## List of links   
 
 | link type       | Caller type     | Callee type        | Detection pattern (as of v1.0.0)                             | 
 | ----------------|:----------------|:-------------------|:-------------------------------------------------------------|
-| accessLink      | Cobol Program   |  Datacom Dataview  | DATAVIEW dATAVIEW Name                                       |
-| accessLink      | Cobol Paragraph |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
-| accessLink      | Cobol Section   |  Datacom Dataview  | LOCATE dATAVIEW Name                                         |
-| accessReadLink  | Cobol Section   |  Datacom Dataview  | READ dATAVIEW Name                                           |
-| accessReadLink  | Cobol Paragraph |  Datacom Dataview  | READ dATAVIEW Name                                           |
-| accessWriteLink | Cobol Section   |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
-| accessWriteLink | Cobol Paragraph |  Datacom Dataview  | WRITE dATAVIEW Name                                          |
-| accessWriteLink | Cobol Section   |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
-| accessWriteLink | Cobol Paragraph |  Datacom Dataview  | REWRITE dATAVIEW Name                                        |
-| accessWriteLink | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| accessWriteLink | Cobol Paragraph |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
-| useDeleteLink   | Cobol Paragraph |  DATACOM DataView  | DELETE dATAVIEW Name                                         |
-| useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
-| useUpdateLink   | Cobol Paragraph |  DATACOM DataView  | UPDATE dATAVIEW Name                                         |
+| accessLink      | Cobol Program   |  DATACOM Dataview  | DATAVIEW DataviewName                                        |
+| accessLink      | Cobol Section   |  DATACOM Dataview  | LOCATE DataviewName                                          |
+| accessLink      | Cobol Paragraph |  DATACOM Dataview  | LOCATE DataviewName                                          |
+| accessReadLink  | Cobol Section   |  DATACOM Dataview  | READ DataviewName                                            |
+| accessReadLink  | Cobol Paragraph |  DATACOM Dataview  | READ DataviewName                                            |
+| accessWriteLink | Cobol Section   |  DATACOM Dataview  | WRITE DataviewName                                           |
+| accessWriteLink | Cobol Paragraph |  DATACOM Dataview  | WRITE DataviewName                                           |
+| accessWriteLink | Cobol Section   |  DATACOM Dataview  | REWRITE DataviewName                                         |
+| accessWriteLink | Cobol Paragraph |  DATACOM DataView  | REWRITE DataviewName                                         |
+| accessWriteLink | Cobol Section   |  DATACOM DataView  | UPDATE DataviewName                                          |
+| accessWriteLink | Cobol Paragraph |  DATACOM DataView  | UPDATE DataviewName                                          |
+| useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE DataviewName                                          |
+| useDeleteLink   | Cobol Paragraph |  DATACOM DataView  | DELETE DataviewName                                          |
+| useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE DataviewName                                          |
+| useUpdateLink   | Cobol Paragraph |  DATACOM DataView  | UPDATE DataviewName                                          |
 
 
 <a name="graphical"></a>
