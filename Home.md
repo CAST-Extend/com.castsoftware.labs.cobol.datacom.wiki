@@ -69,6 +69,7 @@ Tested in CSS3.
 # Configuration instructions
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
+Copy the **Parametrization_Cobol.xml** from "ToBeDeployedToAIPflat" folder in extension folder to %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol
 
 <a name="operation"></a>
 # Operation instructions
@@ -148,13 +149,27 @@ See [List of custom objects](https://github.com/CAST-Extend/com.castsoftware.uc.
 | accessWriteLink | Cobol Paragraph |  DATACOM DataView  | UPDATE DataviewName                                          |
 | useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE DataviewName                                          |
 | useDeleteLink   | Cobol Paragraph |  DATACOM DataView  | DELETE DataviewName                                          |
-| useUpdateLink   | Cobol Section   |  DATACOM DataView  | UPDATE DataviewName                                          |
-| useUpdateLink   | Cobol Paragraph |  DATACOM DataView  | UPDATE DataviewName                                          |
+| useInsertLink   | Cobol Section   |  Table Short Name  | ADDIT                                                        |
+| useInsertLink   | Cobol Paragraph |  Table Short Name  | ADDIT                                                        |
+| useDeleteLink   | Cobol Section   |  Table Short Name  | DELET                                                        |
+| useDeleteLink   | Cobol Paragraph |  Table Short Name  | DELET                                                        |
+| accessReadLink  | Cobol Section   |  Table Short Name  | 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
+| accessReadLink  | Cobol Paragraph |  Table Short Name  | 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
+| accessLink      | Cobol Section   |  Table Short Name  | 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
+| accessLink      | Cobol Paragraph |  Table Short Name  | 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
+| useUpdateLink   | Cobol Section   |  Table Short Name  | 'UPDAT'                                                      |
+| useUpdateLink   | Cobol Paragraph |  Table Short Name  | 'UPDAT'                                                      |
+| accessLink      | Cobol Section   |  Table Short Name  | Unknown DATACOM Command                                      |
+| accessLink      | Cobol Paragraph |  Table Short Name  | Unknown DATACOM Command                                      |
+
 
 
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
 ![Cobol_To_Datacom](https://github.com/CAST-Extend/com.castsoftware.labs.cobol.datacom/blob/main/Cobol_to_Datacom_All_Links.png)
+
+
+![Cobol_To_Datacom_DBNTRY](https://github.com/CAST-Extend/com.castsoftware.labs.cobol.datacom/blob/main/DBNTRY_Support.JPG)
 
 <a name="rules"></a>
 ## List of quality rules
@@ -168,12 +183,15 @@ none
 
 <a name="limitations"></a>
 # Limitations and potential enhancements
-
-- v1.0.0 does not consider native calls using `CALL to DBNTRY`.    Check if your COBOL source code is using also this pattern, which requires COBOL parametrization - see [CMS - Cobol Advanced Configuration via XML file](https://doc.castsoftware.com/display/DOC83/CMS+-+Cobol+Advanced+Configuration+via+XML+file) - to get the parameters value resolved.   
+None   
 
 <a name="rn"></a>
 # Release Notes
 
 ## Version 1.0.0 Release Notes
 * Initial version created by Cast Labs Community.
+
+
+## Version 1.0.1 Release Notes
+* Support of DBNTRY calls in Cobol programs.
 
