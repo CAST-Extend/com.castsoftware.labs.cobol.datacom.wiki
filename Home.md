@@ -27,12 +27,12 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This is an extension for creating links between **Cobol Programs** and **CA Datacom Database**.
+This is an extension for creating links between **Cobol Programs** and **CA Datacom Database** objects.
 Use it along with extension com.castsoftware.uc.ca.ideal.and.datacom for the analysis of Dataview objects.
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-If you application contains Cobol Programs accessing CA Datacom Database, use this extension.
+If you application contains MetaCOBOL or Cobol Programs accessing CA Datacom Database, use this extension.
 
 Use Cases of Extension:
 - 
@@ -69,35 +69,14 @@ Tested in CSS3.
 # Configuration instructions
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
-Copy the **Parametrization_Cobol.xml** from "ToBeDeployedToAIPflat" folder in extension folder to %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol
+Manual deployment of COBOL parametrizatin file:  
+**Copy** the `Parametrization_Cobol.xml` from "ToBeDeployedToAIPflat" folder in extension folder to : %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol     in case of Mainframe Analyzers embedded in AIP usage.    
+or 
+%Programdata%\CAST\CAST\Extensions\com.castsoftware.mainframe.1.0.0-funcrel\configuration\parametrization\Cobol in case of Mainframe Analyzers extension usage.
+In case of existing parametrization, **merge** the new param (2 rules for DBNTRY program calls) with existing configuration.   
 
 <a name="operation"></a>
 # Operation instructions
-
-* Download the extension from CAST Extension Downloader
-  * The CAST Extension Downloader is provided along with the CAST Installation
-* Install with CAST Server Manager
-  * Installing an extension with new CAST Schemas
-    * Launch CAST Server Manager from windows start menu and connect to the CAST Storage Service or commercial RDBMS that   is hosting your existing CAST schemas.
-    * Click Schema Installation or Database Installation on the toolbar
-    * Select either Application Analytics platform installation or Additional Analysis platform as per your requirements, then click Next.
-    * If you have downloaded any extensions with the CAST Extension Downloader (i.e. you have extensions located in %PROGRAMDATA%\CAST\CAST\Extensions), you will see Select Extension to Install view
-    * You now need to choose the Version you would like to install with CAST Server Manager. To do so use the drop down list in the Version column
-    * Once extension is selected for installation, click the Next button to continue.
-    * The CAST schema installation options will now be displayed.
-    * Click to Proceed to start the installation.
-    * On completion of the CAST schema installation process, your chosen extensions will also have been installed
-* Installing an extension with existing CAST schemas
-  * Launch CAST Server Manager from the Windows Start menu and connect to the CAST Storage Service or commercial RDBMS that is hosting your existing CAST schemas.
-  * Existing CAST schemas are listed in the CAST Server Manager window - if they have been installed as a "combined" installation (i.e. all at the same time) then they will be grouped together. Schemas that have been installed separately, will be listed separately.
-  * You must install the extensions to all the schemas used by your target Application
-Simply right click the "combined group" schema and then select Manage Extensions, you will see Select Extension to Install view
-  * You now need to choose the Version you would like to install with CAST Server Manager. To do so use the drop down list in the Version column
-  * Once extension is selected for installation, click the Next button to continue
-  * The CAST schema installation options will now be displayed
-  * Click to Proceed to start the installation
-  * On completion of the CAST schema installation process, your chosen extensions will also have been installed
-
 
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
@@ -119,7 +98,7 @@ Application Extension log location (when run from CMS):
 ![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
 
 Sample log with correct execution and links found:   
-Snippet or screen-shot to be provided.   
+TODO : Snippet or screen-shot to be provided.   
 
 
 <a name="expect"></a>
@@ -149,16 +128,16 @@ See [List of custom objects](https://github.com/CAST-Extend/com.castsoftware.uc.
 | accessWriteLink | Cobol Paragraph |  DATACOM DataView  | UPDATE DataviewName                                          |
 | useDeleteLink   | Cobol Section   |  DATACOM DataView  | DELETE DataviewName                                          |
 | useDeleteLink   | Cobol Paragraph |  DATACOM DataView  | DELETE DataviewName                                          |
-| useInsertLink   | Cobol Section   |  Table Short Name  | ADDIT                                                        |
-| useInsertLink   | Cobol Paragraph |  Table Short Name  | ADDIT                                                        |
-| useDeleteLink   | Cobol Section   |  Table Short Name  | DELET                                                        |
-| useDeleteLink   | Cobol Paragraph |  Table Short Name  | DELET                                                        |
-| accessReadLink  | Cobol Section   |  Table Short Name  | 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
-| accessReadLink  | Cobol Paragraph |  Table Short Name  | 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
-| accessLink      | Cobol Section   |  Table Short Name  | 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
-| accessLink      | Cobol Paragraph |  Table Short Name  | 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
-| useUpdateLink   | Cobol Section   |  Table Short Name  | 'UPDAT'                                                      |
-| useUpdateLink   | Cobol Paragraph |  Table Short Name  | 'UPDAT'                                                      |
+| useInsertLink   | Cobol Section   |  Table Short Name  | DBNTRY call with 'ADDIT'                                     |
+| useInsertLink   | Cobol Paragraph |  Table Short Name  | DBNTRY call with 'ADDIT'                                     |
+| useDeleteLink   | Cobol Section   |  Table Short Name  | DBNTRY call with 'DELET'                                     |
+| useDeleteLink   | Cobol Paragraph |  Table Short Name  | DBNTRY call with 'DELET'                                     |
+| accessReadLink  | Cobol Section   |  Table Short Name  | DBNTRY call with 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
+| accessReadLink  | Cobol Paragraph |  Table Short Name  | DBNTRY call with 'GETIT','GETPS','RDUBR','RDUKR','RDUKY', 'RDUKG', 'RDUID', 'RDULE', 'RDUKL','RDUNE','RDUNR','RDUNX','REDBR','REDKR','REDKY', 'REDKG', 'REDID', 'REDLE', 'REDKL','REDNE','REDNR','REDNX'     |
+| accessLink      | Cobol Section   |  Table Short Name  | DBNTRY call with 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
+| accessLink      | Cobol Paragraph |  Table Short Name  | DBNTRY call with 'GSETL','GSETP','LOCBR','LOCKR','LOCKL', 'LOCKX', 'LOCKY', 'LOCNE','LOCNK','LOCNR','LOCNX'|
+| useUpdateLink   | Cobol Section   |  Table Short Name  | DBNTRY call with 'UPDAT'                                                      |
+| useUpdateLink   | Cobol Paragraph |  Table Short Name  | DBNTRY call with 'UPDAT'                                                      |
 | accessLink      | Cobol Section   |  Table Short Name  | Unknown DATACOM Command                                      |
 | accessLink      | Cobol Paragraph |  Table Short Name  | Unknown DATACOM Command                                      |
 
@@ -189,9 +168,10 @@ None
 # Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial version created by Cast Labs Community.
+* Initial version created by Cast Labs Community.   
+* support of MetaCOBOL Datacom statements: DATAVIEW declaration, CRUD links for LOCATE, READ, WRITE, REWRITE, UDPATE, DELETE commands.    
 
 
 ## Version 1.0.1 Release Notes
-* Support of DBNTRY calls in Cobol programs.
+* Support of CA Datacom/DB commands with DBNTRY calls in Cobol programs.   
 
