@@ -98,7 +98,7 @@ Application Extension log location (when run from CMS):
 ![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
 
 Sample log with correct execution and links found:   
-![Log_sample](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.cobol.datacom/blob/main/Sample_End_application_Log.JPG)
+![Log_sample](https://github.com/CAST-Extend/com.castsoftware.labs.cobol.datacom/blob/main/Sample_End_application_Log.JPG)
 
 <a name="expect"></a>
 # What results can you expect?
