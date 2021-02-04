@@ -70,7 +70,7 @@ Tested in CSS3.
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
 Manual deployment of COBOL parametrizatin file:  
-**Copy** the `Parametrization_Cobol.xml` from "ToBeDeployedToAIPflat" folder in extension folder to : %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol     in case of Mainframe Analyzers embedded in AIP usage.    
+**Merge** the `Parametrization_Cobol_onlydbentry.xml` from "ToBeDeployedToMainframeAnalyzerCOBOLParam" folder in extension folder to : %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol     in case of Mainframe Analyzers embedded in AIP usage.    
 or 
 %Programdata%\CAST\CAST\Extensions\com.castsoftware.mainframe.1.0.0-funcrel\configuration\parametrization\Cobol in case of Mainframe Analyzers extension usage.
 In case of existing parametrization, **merge** the new param (2 rules for DBNTRY program calls) with existing configuration.   
@@ -98,8 +98,7 @@ Application Extension log location (when run from CMS):
 ![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
 
 Sample log with correct execution and links found:   
-TODO : Snippet or screen-shot to be provided.   
-
+![Log_sample](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.cobol.datacom/blob/main/Sample_End_application_Log.JPG)
 
 <a name="expect"></a>
 # What results can you expect?
