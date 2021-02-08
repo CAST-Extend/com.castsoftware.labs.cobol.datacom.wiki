@@ -28,11 +28,11 @@ The extension is published under GNU LGPL v3 open source license
 <a name="introduction"></a>
 # Introduction 
 This is an extension for creating links between **Cobol Programs** and **CA Datacom Database** objects.
-Use it along with extension com.castsoftware.uc.ca.ideal.and.datacom for the analysis of Dataview objects.
+Use it along with extension `com.castsoftware.uc.ca.ideal.and.datacom` for the analysis of CA Datacom objects (Datacom Dataview and/or Datacom Table).    
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-If you application contains MetaCOBOL or Cobol Programs accessing CA Datacom Database, use this extension.
+If your application contains MetaCOBOL or Cobol Programs accessing CA Datacom Database, use this extension.
 
 Use Cases of Extension:
 - 
@@ -50,9 +50,10 @@ This extension provides the following support:
 # CAST AIP versions compatibility
 
 This extension is compatible with all AIP versions from 8.3.3, and will be also in future versions.
-It relies on Extension SDK.  It implements an application level extension point.  
+It relies on Extension SDK.  It implements an application level extension point.   
 Furthermore, it has been tested with:    
 - CAST AIP 8.3.28
+- CAST AIP 8.3.31
 
 <a name="supporteddbms"></a>
 # Supported DBMS servers
@@ -73,7 +74,7 @@ Manual deployment of COBOL parametrizatin file:
 **Merge** the `Parametrization_Cobol_onlydbentry.xml` from "ToBeDeployedToMainframeAnalyzerCOBOLParam" folder in extension folder to : %CASTINSTALLATIONFOLDER%\configuration\parametrization\Cobol     in case of Mainframe Analyzers embedded in AIP usage.    
 or 
 %Programdata%\CAST\CAST\Extensions\com.castsoftware.mainframe.1.0.0-funcrel\configuration\parametrization\Cobol in case of Mainframe Analyzers extension usage.
-In case of existing parametrization, **merge** the new param (2 rules for DBNTRY program calls) with existing configuration.   
+In case of existing parametrization, **merge** the new parametrization (2 rules for DBNTRY program calls) with existing configuration.   
 
 <a name="operation"></a>
 # Operation instructions
@@ -92,7 +93,7 @@ End application step creates link between Cobol Programs and CA Datacom Dataview
 As for any analysis, the following checks must be performed in order to ensure correct results:       
 * Check the logs described below:   
 Application Extension log : check for any syntax error   (Python Traceback) 
-     this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
+     this log is stored in Log folder, along with the Mainframe Analyzers job logs 
 
 Application Extension log location (when run from CMS):
 ![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
@@ -106,13 +107,18 @@ Sample log with correct execution and links found:
 <a name="objects"></a>
 ## List of custom objects
 none   
-The target object is `DATACOM Dataview`, brought by the extension [CA Ideal and CA Datacom](https://extend.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=latest).
-See [List of custom objects](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#objects) and [Model diagram](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#ca-ideal-and-ca-datacom-metamodels-diagram)
 
 <a name="links"></a>
 ## List of links   
 
-| link type       | Caller type     | Callee type        | Detection pattern (as of v1.0.0)                             | 
+In case of MetaCOBOL Datacom statements, the target object is a `DATACOM Dataview`, brought by the extension [CA Ideal and CA Datacom](https://extend.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=latest).
+See [List of custom objects](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#objects) and [Model diagram](https://github.com/CAST-Extend/com.castsoftware.uc.ca.ideal.and.datacom/wiki#ca-ideal-and-ca-datacom-metamodels-diagram)
+
+In case of COBOL programs using DBNTRY calls, the target object is a `DATACOM Table`,  brought also by the extension [CA Ideal and CA Datacom](https://extend.castsoftware.com/#/extension?id=com.castsoftware.uc.ca.ideal.and.datacom&version=latest).
+
+The exact list of links supported is following:   
+
+| link type       | Caller type     | Callee type        | Detection pattern (as of v1.1.0)                             | 
 | ----------------|:----------------|:-------------------|:-------------------------------------------------------------|
 | accessLink      | Cobol Program   |  DATACOM Dataview  | DATAVIEW DataviewName                                        |
 | accessLink      | Cobol Section   |  DATACOM Dataview  | LOCATE DataviewName                                          |
@@ -168,9 +174,9 @@ None
 
 ## Version 1.0.0 Release Notes
 * Initial version created by Cast Labs Community.   
-* support of MetaCOBOL Datacom statements: DATAVIEW declaration, CRUD links for LOCATE, READ, WRITE, REWRITE, UDPATE, DELETE commands.    
+* Support of MetaCOBOL Datacom statements: DATAVIEW declaration, CRUD links for LOCATE, READ, WRITE, REWRITE, UDPATE, DELETE commands.    
 
 
-## Version 1.0.1 Release Notes
+## Version 1.1.0 Release Notes
 * Support of CA Datacom/DB commands with DBNTRY calls in Cobol programs.   
 
