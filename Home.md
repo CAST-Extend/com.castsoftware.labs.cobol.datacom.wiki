@@ -178,7 +178,8 @@ None
 * Initial version created by Cast Labs Community.   
 * Support of MetaCOBOL Datacom statements: DATAVIEW declaration, CRUD links for LOCATE, READ, WRITE, REWRITE, UDPATE, DELETE commands.    
 
-
 ## Version 1.1.0 Release Notes
 * Support of CA Datacom/DB commands with DBNTRY calls in Cobol programs.   
 
+## Version 1.1.1 Release Notes
+* API Upgrade
