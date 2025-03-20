@@ -183,3 +183,6 @@ None
 
 ## Version 1.1.1 Release Notes
 * API Upgrade
+
+## Version 1.1.2 Release Notes
+* Added Linux compatability
